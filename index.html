@@ -9,10 +9,6 @@
   <meta name="apple-mobile-web-app-title" content="Thu Nhập">
   <meta name="theme-color" content="#ffffff">
   <title>Sổ Thu Nhập</title>
-
-  <!-- Custom iOS Home Screen & Browser Icons
-       Note: Intentionally no manifest.json link so iOS Safari preserves the
-       exact private ?k=... key in the Home Screen bookmark URL. -->
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 
@@ -142,11 +138,6 @@
   <iframe id="appFrame" title="Sổ Thu Nhập" allow="clipboard-write"></iframe>
 
   <script>
-    // =========================================================================
-    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL (/exec) BELOW:
-    // Note: Do NOT put ?k=... here! The secret key stays ONLY in your private
-    // Google Sheet (Settings tab) and the client's iPhone Home Screen link.
-    // =========================================================================
     var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz65Vri8d__u4ss2nKtOrNye5fhB-CHX0v5l4yUylriqtHl6t0zbdARdWoaSBnLa1btcw/exec';
 
     (function boot() {
@@ -161,15 +152,13 @@
 
       var params = new URLSearchParams(window.location.search);
       var accessKey = (params.get('k') || params.get('key') || '').trim();
-
-      // Block immediately if no secret key is in the URL (keeps repo safe even if public)
+      
       if (!accessKey) {
         document.getElementById('splashLoading').style.display = 'none';
         document.getElementById('lockedNotice').style.display = 'block';
         return;
       }
 
-      // Forward the private key (and any future params) to Apps Script for server-side verification
       var targetUrl = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.indexOf('?') === -1 ? '?' : '&') + 'k=' + encodeURIComponent(accessKey);
 
       frame.addEventListener('load', function () {
